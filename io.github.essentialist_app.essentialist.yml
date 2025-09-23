@@ -1,6 +1,6 @@
 app-id: io.github.essentialist_app.essentialist
 runtime: org.freedesktop.Platform
-runtime-version: '24.08'
+runtime-version: '25.08'
 sdk: org.freedesktop.Sdk
 sdk-extensions:
     - org.freedesktop.Sdk.Extension.golang
@@ -10,7 +10,6 @@ finish-args:
   - --socket=wayland
   - --socket=fallback-x11
   - --device=dri
-  - --filesystem=xdg-documents
 build-options:
   env:
     - GOBIN=/app/bin
@@ -19,10 +18,10 @@ modules:
   - name: essentialist
     buildsystem: simple
     build-commands:
-      - PATH=$PATH:$GOROOT/bin make install DESTDIR=/app PREFIX="" WAYLAND=true
+      - PATH=$PATH:$GOROOT/bin make install DESTDIR=/app PREFIX="" WAYLAND=true FLATPAK=true
     sources:
       - type: git
         url: https://github.com/essentialist-app/essentialist.git
-        tag: v0.3.12
+        tag: v0.3.18
       # Update with `go run github.com/dennwc/flatpak-go-mod@latest ../..`
       - go.mod.yml
