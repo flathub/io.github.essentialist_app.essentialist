@@ -18,10 +18,11 @@ modules:
   - name: essentialist
     buildsystem: simple
     build-commands:
+      - mkdir -p vendor/codeberg.org/go-latex && cp -r third_party/codeberg.org/go-latex/latex vendor/codeberg.org/go-latex/latex
       - PATH=$PATH:$GOROOT/bin make install DESTDIR=/app PREFIX="" WAYLAND=true FLATPAK=true
     sources:
       - type: git
         url: https://github.com/essentialist-app/essentialist.git
-        tag: v0.3.18
+        tag: v0.4.0
       # Update with `go run github.com/dennwc/flatpak-go-mod@latest ../..`
       - go.mod.yml
